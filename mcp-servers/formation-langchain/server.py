@@ -9,7 +9,7 @@ from typing import Annotated, Literal
 
 from fastmcp import FastMCP
 from mcp.types import ToolAnnotations
-from pydantic import Field
+from pydantic import Field, TypeAdapter
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse, Response
 
@@ -134,8 +134,9 @@ def certificat_qualiopi() -> str:
     description="Référentiel LBKE des compétences et critères pour créer un agent IA professionnel.",
     mime_type="application/json",
 )
-def referentiel() -> list[Competence]:
-    return REFERENTIEL
+def referentiel() -> str:
+    # Unlike tools, resources don't serialize Pydantic models: return the JSON text directly.
+    return TypeAdapter(list[Competence]).dump_json(REFERENTIEL, indent=2).decode()
 
 
 # --- HTTP routes outside the MCP protocol --------------------------------------------------------
