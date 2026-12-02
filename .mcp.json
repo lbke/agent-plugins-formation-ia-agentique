@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "remote-tools": {
+      "type": "http",
+      "url": "https://agent-plugins-formation-langchain-mcp.lbke.fr/mcp"
+    }
+  }
+}
