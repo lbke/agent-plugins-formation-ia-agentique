@@ -18,7 +18,7 @@
   ],
   "icon": "./assets/langchain_agentique_512.png",
   "termsOfServiceUrl": "https://skills.lbke.fr/conditions-utilisation",
-  "privacyPolicyUrl": "https://www.lbke.fr/cgv",
+  "privacyPolicyUrl": "https://skills.lbke.fr/confidentialite",
   "supportUrl": "https://github.com/lbke/agent-plugins-formation-ia-agentique/issues",
   "documentationUrl": "https://github.com/lbke/agent-plugins-formation-ia-agentique"
 }

@@ -33,6 +33,11 @@ launch-claude plugin_name='formation-langchain':
 sync-claude:
     python3 scripts/sync_claude_plugin.py --plugin-path "plugins"
 
+# Regenerate the Git-tracked .dist-claude-tracked/ folder submitted to the Claude directory
+# (only the file types it accepts from non-Verified organizations). Commit the result.
+update-claude-tracked: sync-claude
+    python3 scripts/export_claude_plugin.py --plugin-path "plugins" --output-dir ".dist-claude-tracked"
+
 # *** AGENT PLUGINS
 
 # Validate the com.openai interface and other extensions metadata 

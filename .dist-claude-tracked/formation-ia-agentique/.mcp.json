@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "remote-tools": {
+      "type": "http",
+      "url": "https://agent-plugins-mcp-server.lbke.fr/mcp"
+    }
+  }
+}

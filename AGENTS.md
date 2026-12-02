@@ -25,6 +25,7 @@ This repository is a bundle of Claude and Agent Plugin packages, not a tradition
 - `.claude-plugin/marketplace.json`: Claude Code marketplace.
 - `.agents/plugins/marketplace.json`: Agent Plugins marketplace.
 - `.agents/skills/`: internal skills that guide development agents. They are not part of a plugin and are not published.
+- `.dist-claude-tracked/<plugin-name>/`: generated, Git-tracked copy of each plugin restricted to the file types accepted by the Claude directory (see "Claude" below). Do not edit by hand.
 - `data/`: source material and presentations used to produce and organize the training content.
 - `scripts/`: small helper scripts directly related to the content.
 - `mcp-servers/<plugin-name>/`: one self-contained FastMCP (Python) server per plugin, each deployed as its own Vercel project. See `mcp-servers/README.md`.
@@ -63,9 +64,19 @@ Claude field names use `Url` (`supportUrl`, `privacyPolicyUrl`, `termsOfServiceU
 
 The Claude plugin directory refuses files outside an allowed list from organizations that are not "Verified" (error `LOCAL_CODE_FILE_TYPE`). Only Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO images are accepted: no `.py` scripts, no `.svg` (unless a strictly drawing-only SVG under 256 KiB), no package manager or build files, no `CLAUDE.md`/`AGENTS.md`. It also warns that a root `plugin.json` (Agent Plugins format) is ignored, since Claude only reads `.claude-plugin/plugin.json`.
 
-Therefore `just zip` produces, for each plugin, a `dist/<plugin>-claude.zip` (via `package_plugin.py --claude`) that keeps only the accepted file types and leaves out the Agent Plugins `plugin.json` and `mcp.json`. Submit this archive to the Claude directory, not the generic one. Skills relying on a helper script (e.g. `configurer-cles-api-langchain/scripts/check_env.py`) lose it in the Claude archive, so their `SKILL.md` must stay usable without it.
+Therefore `just zip` produces, for each plugin, a `dist/<plugin>-claude.zip` (via `package_plugin.py --claude`) that keeps only the accepted file types and leaves out the Agent Plugins `plugin.json` and `mcp.json`. Use this archive for a direct install in Claude apps; the directory itself is submitted from a Git folder (see below). Skills relying on a helper script (e.g. `configurer-cles-api-langchain/scripts/check_env.py`) lose it in the Claude archive and folder, so their `SKILL.md` must stay usable without it.
 
-When submitting from the Git repository instead of a ZIP, the directory scans the whole plugin folder, so the restricted files would have to be removed from the plugin folder itself.
+### Claude directory: Git-tracked `.dist-claude-tracked/` folder
+
+The Claude directory is fed from the GitHub repository (a folder on a branch), not from a ZIP. It refuses any submission of `plugins/<plugin>/` with:
+
+> Directory policy refused this version. Reason: File outside the allowed list accepted only from Verified organizations.
+
+As of 2026/12, Anthropic does not document how to become a "Verified organization", so we cannot rely on it. Instead, `just update-claude-tracked` runs `sync-claude` then `scripts/export_claude_plugin.py`, which regenerates `.dist-claude-tracked/<plugin>/` with the same filter as the `-claude.zip` archives. This folder is committed to Git, and it is the folder to submit to the Claude directory (e.g. `.dist-claude-tracked/formation-langchain`).
+
+- Never edit `.dist-claude-tracked/` by hand; edit `plugins/` and re-run the command.
+- Re-run it and commit the result before each Claude directory submission (typically after `just bump-version`), otherwise the directory will publish a stale version.
+- `.claude-plugin/marketplace.json` still points to `plugins/`: Claude Code users installing from the marketplace get the full plugin, helper scripts included.
 
 ## OpenAI
 

@@ -1,0 +1,23 @@
+{
+  "name": "formation-ia-agentique",
+  "displayName": "Formation IA agentique",
+  "version": "1.0.16",
+  "description": "Découvrir les concepts de l'IA agentique et construire un parcours d'apprentissage adapté à ses objectifs.",
+  "author": {
+    "name": "LBKE",
+    "url": "https://www.lbke.fr"
+  },
+  "license": "MIT",
+  "homepage": "https://www.lbke.fr/formations/",
+  "repository": "https://github.com/lbke/agent-plugins-formation-ia-agentique",
+  "keywords": [
+    "formation",
+    "IA agentique",
+    "agents IA"
+  ],
+  "icon": "./assets/agentique_512.png",
+  "termsOfServiceUrl": "https://www.lbke.fr/cgv",
+  "privacyPolicyUrl": "https://www.lbke.fr/cgv",
+  "supportUrl": "https://github.com/lbke/agent-plugins-formation-ia-agentique/issues",
+  "documentationUrl": "https://github.com/lbke/agent-plugins-formation-ia-agentique"
+}
