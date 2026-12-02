@@ -16,7 +16,7 @@
     "LangGraph",
     "agents IA"
   ],
-  "icon": "./assets/langchain_agentique_512.png",
+  "icon": "./.claude-plugin/icon.png",
   "termsOfServiceUrl": "https://skills.lbke.fr/conditions-utilisation",
   "privacyPolicyUrl": "https://skills.lbke.fr/confidentialite",
   "supportUrl": "https://github.com/lbke/agent-plugins-formation-ia-agentique/issues",
