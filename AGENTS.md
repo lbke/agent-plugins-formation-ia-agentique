@@ -55,6 +55,18 @@ Do not confuse internal skills with published ones: a skill for creating skills 
 
 Claude respects the Agent Skill format standard, but uses its own structure for "plugin.json". The Agent Plugins plugin.json is the source of truth for common fields, which are then replicated in Claude plugin.json through an helper script `sync_claude_plugin`.
 
+The same script (`just sync-claude`) derives `.mcp.json` (read by Claude Code) from the Agent Plugins `mcp.json`: it keeps only `mcpServers`, drops `$schema` and vendor `extensions` (e.g. OpenAI fields), and renames the `streamable-http` transport to Claude's `http`. Never edit `.mcp.json` by hand; edit `mcp.json` and re-run the sync.
+
+Claude field names use `Url` (`supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`, `documentationUrl`) while the OpenAI interface uses `URL` (`supportURL`, `privacyPolicyURL`...), and Claude's `icon` maps to OpenAI's `logo`. The Claude directory review warns that Claude Code ignores these URL fields at load time: this is expected ("No action needed"), they are listing fields read by the directory, so keep them.
+
+### Claude directory: restricted file types
+
+The Claude plugin directory refuses files outside an allowed list from organizations that are not "Verified" (error `LOCAL_CODE_FILE_TYPE`). Only Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO images are accepted: no `.py` scripts, no `.svg` (unless a strictly drawing-only SVG under 256 KiB), no package manager or build files, no `CLAUDE.md`/`AGENTS.md`. It also warns that a root `plugin.json` (Agent Plugins format) is ignored, since Claude only reads `.claude-plugin/plugin.json`.
+
+Therefore `just zip` produces, for each plugin, a `dist/<plugin>-claude.zip` (via `package_plugin.py --claude`) that keeps only the accepted file types and leaves out the Agent Plugins `plugin.json` and `mcp.json`. Submit this archive to the Claude directory, not the generic one. Skills relying on a helper script (e.g. `configurer-cles-api-langchain/scripts/check_env.py`) lose it in the Claude archive, so their `SKILL.md` must stay usable without it.
+
+When submitting from the Git repository instead of a ZIP, the directory scans the whole plugin folder, so the restricted files would have to be removed from the plugin folder itself.
+
 ## OpenAI
 
 As of 2026/10, OpenAI doesn't accept skills-only plugins anymore.

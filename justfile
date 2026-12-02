@@ -29,6 +29,7 @@ launch-claude plugin_name='formation-langchain':
 
 # Synchronize the Claude manifests from the Agent Plugin manifests.
 # The root plugin.json stays authoritative; the Claude `name` remains separate.
+# Also derives .mcp.json (Claude) from mcp.json (Agent Plugins).
 sync-claude:
     python3 scripts/sync_claude_plugin.py --plugin-path "plugins"
 
@@ -54,9 +55,10 @@ audit-security:
 
 
 # Package every plugin as a ZIP archive for direct installation or GitHub release assets.
-# Example: just zip-plugin
+# Also creates a "-claude" ZIP restricted to the file types accepted by the Claude directory.
+# Example: just zip
 zip:
-    for plugin_dir in plugins/*; do [ -d "$plugin_dir" ] || continue; plugin_name=$(basename "$plugin_dir"); python3 scripts/package_plugin.py --plugin-path "$plugin_dir" --output "dist/$plugin_name.zip"; done
+    for plugin_dir in plugins/*; do [ -d "$plugin_dir" ] || continue; plugin_name=$(basename "$plugin_dir"); python3 scripts/package_plugin.py --plugin-path "$plugin_dir" --output "dist/$plugin_name.zip"; python3 scripts/package_plugin.py --plugin-path "$plugin_dir" --output "dist/$plugin_name-claude.zip" --claude; done
 
 # *** Publish
 

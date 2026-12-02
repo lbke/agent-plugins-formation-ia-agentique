@@ -99,15 +99,59 @@ def build_sync_map(agent_data: dict[str, Any]) -> dict[str, Any]:
     for claude_key, openai_interface_key in (
         ("displayName", "displayName"),
         ("supportUrl", "supportURL"),
-        ("privacyPolicyUrl", "privacyPolicyUURL"),
+        ("privacyPolicyUrl", "privacyPolicyURL"),
         ("termsOfServiceUrl", "termsOfServiceURL"),
-        ("logo", "icon"),
+        ("icon", "logo"),
     ):
         value = openai_interface.get(openai_interface_key)
         if value:
             sync_map[claude_key] = value
 
     return sync_map
+
+
+# Agent Plugins MCP transport names that Claude Code spells differently
+CLAUDE_MCP_TYPES = {"streamable-http": "http"}
+
+
+def build_claude_mcp(agent_mcp: dict[str, Any]) -> dict[str, Any]:
+    """
+    Derive Claude's .mcp.json from the Agent Plugins mcp.json:
+    drop the agent-plugins.org "$schema" and vendor "extensions" (e.g. OpenAI),
+    keep only the "mcpServers" map Claude Code reads.
+    """
+    servers: dict[str, Any] = {}
+    for server_name, server in (agent_mcp.get("mcpServers") or {}).items():
+        server = {key: value for key, value in server.items()
+                  if key != "extensions"}
+        if server.get("type") in CLAUDE_MCP_TYPES:
+            server["type"] = CLAUDE_MCP_TYPES[server["type"]]
+        servers[server_name] = server
+    return {"mcpServers": servers}
+
+
+def sync_claude_mcp(plugin_dir: Path, check: bool) -> bool:
+    """Return True when .mcp.json is (or would be) out of sync."""
+    agent_mcp_path = plugin_dir / "mcp.json"
+    claude_mcp_path = plugin_dir / ".mcp.json"
+    if not agent_mcp_path.exists():
+        return False
+
+    expected = build_claude_mcp(load_json(agent_mcp_path))
+    current = load_json(claude_mcp_path) if claude_mcp_path.exists() else None
+    if current == expected:
+        print(f"Claude .mcp.json already in sync for {plugin_dir.name}.")
+        return False
+    if check:
+        print(f"Claude .mcp.json would be updated for {plugin_dir.name}.")
+        return True
+
+    claude_mcp_path.write_text(
+        json.dumps(expected, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Updated Claude MCP config: {claude_mcp_path}")
+    return False
 
 
 def detect_extra_fields(claude_data: dict[str, Any]) -> list[str]:
@@ -192,6 +236,9 @@ def main() -> int:
             claude_data: dict[str, Any] = {"name": plugin_dir.name}
         else:
             claude_data = load_json(claude_path)
+
+        if sync_claude_mcp(plugin_dir, args.check):
+            failed = True
 
         merged, changes = merge_values(claude_data, expected_updates)
         extra_fields = detect_extra_fields(claude_data)

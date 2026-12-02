@@ -24,6 +24,12 @@ jobs:
           python3 scripts/package_plugin.py \
             --plugin-path plugins/formation-ia-agentique \
             --output dist/formation-ia-agentique.zip
+          python3 scripts/package_plugin.py --claude \
+            --plugin-path plugins/formation-langchain \
+            --output dist/formation-langchain-claude.zip
+          python3 scripts/package_plugin.py --claude \
+            --plugin-path plugins/formation-ia-agentique \
+            --output dist/formation-ia-agentique-claude.zip
 
       - name: Publish GitHub release asset
         uses: softprops/action-gh-release@v2
@@ -31,3 +37,5 @@ jobs:
           files: |
             dist/formation-langchain.zip
             dist/formation-ia-agentique.zip
+            dist/formation-langchain-claude.zip
+            dist/formation-ia-agentique-claude.zip

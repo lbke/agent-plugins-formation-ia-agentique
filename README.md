@@ -25,7 +25,7 @@ Le projet respecte le standard Agent Plugins, les skills sont donc installables 
 
 Vous trouverez la dernière version zippée de l'application dans [l'onglet release du dépôt GitHub](https://github.com/lbke/agent-plugins-formation-ia-agentique/releases).
 
-Téléchargez la version zippée du plugin et installez-la dans votre plateforme IA favorite.
+Téléchargez la version zippée du plugin et installez-la dans votre plateforme IA favorite. Pour Claude, préférez l'archive suffixée `-claude.zip` : elle ne contient que les types de fichiers acceptés par Claude (sans scripts Python ni SVG).
 
 ### Claude Code via les sources
 
@@ -74,7 +74,7 @@ Le plugin ne contient aucun connecteur, n'envoie aucune donnée à un service ex
 
 ## Commandes
 
-Installez [just](https://github.com/casey/just), puis lancez `just` pour afficher les commandes courantes. Utilisez `just validate-claude` pour vérifier la marketplace et ses plugins Claude, `just launch-claude` pour charger le plugin LangChain dans Claude Code, `just zip-plugin formation-langchain` ou `just zip-plugin formation-ia-agentique` pour générer une archive ZIP installable, `just split-slides data/langchain-recap-5mn.md` pour extraire les diapositives numérotées, ou `just skills-graph` pour générer dans `dist/` un graphe des références entre skills par plugin (nécessite Graphviz) (et signaler les noms de skills inconnus ou écrits sans backticks). Le workflow de release génère les archives des deux plugins.
+Installez [just](https://github.com/casey/just), puis lancez `just` pour afficher les commandes courantes. Utilisez `just validate-claude` pour vérifier la marketplace et ses plugins Claude, `just launch-claude` pour charger le plugin LangChain dans Claude Code, `just zip` pour générer dans `dist/` les archives ZIP installables (dont une variante `-claude.zip` par plugin), `just split-slides data/langchain-recap-5mn.md` pour extraire les diapositives numérotées, ou `just skills-graph` pour générer dans `dist/` un graphe des références entre skills par plugin (nécessite Graphviz) (et signaler les noms de skills inconnus ou écrits sans backticks). Le workflow de release génère les archives des deux plugins.
 
 ## Contributions
 
