@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -101,13 +102,35 @@ def build_sync_map(agent_data: dict[str, Any]) -> dict[str, Any]:
         ("supportUrl", "supportURL"),
         ("privacyPolicyUrl", "privacyPolicyURL"),
         ("termsOfServiceUrl", "termsOfServiceURL"),
-        ("icon", "logo"),
     ):
         value = openai_interface.get(openai_interface_key)
         if value:
             sync_map[claude_key] = value
 
     return sync_map
+
+
+def sync_claude_icon(plugin_dir: Path, agent_data: dict[str, Any], check: bool) -> str | None:
+    """
+    The Claude directory expects the icon at .claude-plugin/icon.png (or icon.jpg):
+    copy the OpenAI interface logo there and return the path for "icon".
+    """
+    logo = get_openai_interface(agent_data).get("logo")
+    if not logo:
+        return None
+    source = plugin_dir / logo
+    suffix = ".jpg" if source.suffix.lower() in {".jpg", ".jpeg"} else ".png"
+    if source.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
+        raise ValueError(f"Claude icon must be a PNG or JPEG: {source}")
+    target = plugin_dir / ".claude-plugin" / f"icon{suffix}"
+    if not target.exists() or target.read_bytes() != source.read_bytes():
+        if check:
+            print(f"Claude icon would be updated for {plugin_dir.name}.")
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            print(f"Updated Claude icon: {target}")
+    return f"./.claude-plugin/icon{suffix}"
 
 
 # Agent Plugins MCP transport names that Claude Code spells differently
@@ -227,6 +250,9 @@ def main() -> int:
 
         agent_data = load_json(agent_path)
         expected_updates = build_sync_map(agent_data)
+        icon = sync_claude_icon(plugin_dir, agent_data, args.check)
+        if icon:
+            expected_updates["icon"] = icon
 
         if not claude_path.exists():
             if args.check:

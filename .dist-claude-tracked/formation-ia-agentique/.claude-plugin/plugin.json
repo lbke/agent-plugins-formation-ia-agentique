@@ -15,7 +15,7 @@
     "IA agentique",
     "agents IA"
   ],
-  "icon": "./assets/agentique_512.png",
+  "icon": "./.claude-plugin/icon.png",
   "termsOfServiceUrl": "https://www.lbke.fr/cgv",
   "privacyPolicyUrl": "https://www.lbke.fr/cgv",
   "supportUrl": "https://github.com/lbke/agent-plugins-formation-ia-agentique/issues",

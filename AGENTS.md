@@ -58,7 +58,7 @@ Claude respects the Agent Skill format standard, but uses its own structure for 
 
 The same script (`just sync-claude`) derives `.mcp.json` (read by Claude Code) from the Agent Plugins `mcp.json`: it keeps only `mcpServers`, drops `$schema` and vendor `extensions` (e.g. OpenAI fields), and renames the `streamable-http` transport to Claude's `http`. Never edit `.mcp.json` by hand; edit `mcp.json` and re-run the sync.
 
-Claude field names use `Url` (`supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`, `documentationUrl`) while the OpenAI interface uses `URL` (`supportURL`, `privacyPolicyURL`...), and Claude's `icon` maps to OpenAI's `logo`. The Claude directory review warns that Claude Code ignores these URL fields at load time: this is expected ("No action needed"), they are listing fields read by the directory, so keep them.
+Claude field names use `Url` (`supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`, `documentationUrl`) while the OpenAI interface uses `URL` (`supportURL`, `privacyPolicyURL`...), and Claude's `icon` comes from OpenAI's `logo`: the sync copies that image to `.claude-plugin/icon.png` (or `icon.jpg`) and sets `icon` to that path, as the directory requires the icon there. Warnings `UNKNOWN_KEY` / `UNKNOWN_KEY_CROSS_TOOL` on these listing fields (including `icon`) need no action. The Claude directory review warns that Claude Code ignores these URL fields at load time: this is expected ("No action needed"), they are listing fields read by the directory, so keep them.
 
 ### Claude directory: restricted file types
 
