@@ -7,7 +7,7 @@
     "name": "LBKE",
     "url": "https://www.lbke.fr"
   },
-  "homepage": "https://www.lbke.fr/formations/",
+  "homepage": "https://skills.lbke.fr/plugins/formation-langchain",
   "repository": "https://github.com/lbke/agent-plugins-formation-ia-agentique",
   "license": "MIT",
   "keywords": ["formation", "LangChain", "LangGraph", "agents IA"],
@@ -19,9 +19,9 @@
         "longDescription": "Une formation guidée pour apprendre à créer des applications et des agents IA avec LangChain (et LangGraph), de l'environnement de développement au déploiement. Par LBKE, organisme de formation spécialisé en IA agentique.",
         "developerName": "LBKE",
         "category": "Education & Research",
-        "websiteURL": "https://www.lbke.fr/formations/",
-        "privacyPolicyURL": "https://www.lbke.fr/cgv",
-        "termsOfServiceURL": "https://www.lbke.fr/cgv",
+        "websiteURL": "https://skills.lbke.fr/plugins/formation-langchain",
+        "privacyPolicyURL": "https://skills.lbke.fr/confidentialite",
+        "termsOfServiceURL": "https://skills.lbke.fr/conditions-utilisation",
         "supportURL": "https://github.com/lbke/agent-plugins-formation-ia-agentique/issues",
         "defaultPrompt": [
           "Démarre ma formation LangChain et aide-moi à définir mon parcours.",
