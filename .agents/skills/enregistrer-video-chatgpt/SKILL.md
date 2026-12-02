@@ -20,9 +20,11 @@ La soumission OpenAI d'un plugin avec serveur MCP demande une vidéo de démonst
 
 ## Principe : une vidéo qui fait humaine, sans montage
 
-À notre connaissance, OpenAI ne demande ni montage, ni titres, ni sous-titres : seulement une démonstration réelle des cas de test. Vérifier la [documentation de soumission](https://developers.openai.com/plugins/deploy/submission) avant d'ajouter quoi que ce soit. La vidéo est donc **une seule prise brute**, sans post-traitement. Pour qu'elle ait l'air naturelle :
+À notre connaissance, OpenAI ne demande ni montage, ni titres, ni sous-titres : seulement une démonstration réelle des cas de test. Vérifier la [documentation de soumission](https://developers.openai.com/plugins/deploy/submission) avant d'ajouter quoi que ce soit. La vidéo est donc **une seule prise brute**, sans post-traitement.
 
-- Taper le prompt caractère par caractère, avec un délai aléatoire entre les touches (environ 30 à 90 ms) et de petites pauses après la ponctuation. Ne pas coller depuis le presse-papiers.
+Il n'est pas nécessaire d'imiter un utilisateur humain, mais la vidéo doit être agréable à regarder et traduire une utilisation normale du plugin.
+
+- Copier-coller le prompt
 - Déplacer la souris de façon visible et progressive vers les éléments sur lesquels on clique (zone de saisie, appel d'outil), plutôt que des clics instantanés.
 - Laisser le temps de lire : une pause de 1 à 2 s avant d'envoyer, puis 3 à 5 s après la fin de la réponse. Faire défiler doucement si la réponse dépasse l'écran.
 - Déplier l'appel d'outil des cas positifs pour montrer la requête et le résultat, comme le ferait un humain qui vérifie.

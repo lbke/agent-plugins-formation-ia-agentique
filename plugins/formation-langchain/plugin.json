@@ -38,7 +38,7 @@
         "release_notes": "Parcours centré sur LangChain et LangGraph"
       },
       "review": {
-        "demo_recording_url": "https://agent-plugins-mcp-server.lbke.fr/assets/videos/video-plugin-formation-langchain.mp4",
+        "demo_recording_url": "https://skils.eb-b62.workers.dev",
         "test_cases": {
           "positive": [
             {
