@@ -1,4 +1,6 @@
-# Formation IA agentique LBKE
+# Formations AI-learning pour l'IA agentique - par LBKE
+
+L'AI-learning consiste à utiliser un assistant IA pour se former à un nouveau domaine et acquérir des compétences professionnelles. Pour cela, il faut installer des "skills" qui transforment votre IA préférée en véritable formateur. LBKE est le premier organisme de formation présent sur les places de marché de plugins IA, avec son plugin de skills "Formation LangChain LBKE".
 
 Le dépôt propose deux plugins complémentaires : `formation-langchain`, centré sur l'apprentissage de LangChain et LangGraph, et `formation-ia-agentique`, un point d'entrée pour découvrir les concepts de l'IA agentique et choisir un parcours.
 
@@ -16,8 +18,11 @@ Découvrez le plugin `formation-langchain` en installant la skill de démarrage 
 npx skills add https://github.com/lbke/agent-plugins-formation-ia-agentique/tree/main/plugins/formation-langchain/skills/demarrer-formation-langchain
 ```
 
-## Installation du plugin
+## Installation des plugins
 
+### Plugin "Formation LangChain LBKE" pour ChatGPT
+
+Le plugin `Formation LangChain LBKE` est disponible [sur la place de marché de plugins officielle de ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b10809b96a481918f47e4485b98546a) pour une installation en un clic.
 
 ### Applications de bureau Claude, ChatGPT, Goose - installation via le fichier zip 
 
