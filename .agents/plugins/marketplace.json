@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "fr.lbke.formation-ia-agentique",
+      "name": "lbke-formation-ia-agentique",
       "source": {
         "source": "local",
         "path": "./plugins/formation-ia-agentique"
@@ -17,7 +17,7 @@
       "category": "Education"
     },
     {
-      "name": "fr.lbke.formation-langchain",
+      "name": "lbke-formation-langchain",
       "source": {
         "source": "local",
         "path": "./plugins/formation-langchain"
