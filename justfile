@@ -38,6 +38,10 @@ sync-claude:
 update-claude-tracked: sync-claude
     python3 scripts/export_claude_plugin.py --plugin-path "plugins" --output-dir ".dist-claude-tracked"
 
+# Push each committed .dist-claude-tracked/<plugin>/ to its own branch claude/<plugin>, to submit to the Claude directory.
+publish-claude-branch remote='origin':
+    python3 scripts/publish_claude_branches.py --remote "{{remote}}"
+
 # *** AGENT PLUGINS
 
 # Validate the com.openai interface and other extensions metadata 

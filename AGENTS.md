@@ -72,10 +72,13 @@ The Claude directory is fed from the GitHub repository (a folder on a branch), n
 
 > Directory policy refused this version. Reason: File outside the allowed list accepted only from Verified organizations.
 
-As of 2026/12, Anthropic does not document how to become a "Verified organization", so we cannot rely on it. Instead, `just update-claude-tracked` runs `sync-claude` then `scripts/export_claude_plugin.py`, which regenerates `.dist-claude-tracked/<plugin>/` with the same filter as the `-claude.zip` archives. This folder is committed to Git, and it is the folder to submit to the Claude directory (e.g. `.dist-claude-tracked/formation-langchain`).
+As of 2026/12, Anthropic does not document how to become a "Verified organization", so we cannot rely on it. Instead, `just update-claude-tracked` runs `sync-claude` then `scripts/export_claude_plugin.py`, which regenerates `.dist-claude-tracked/<plugin>/` with the same filter as the `-claude.zip` archives. This folder is committed to Git.
+
+The directory scans the whole tree of the submitted branch, so submitting `.dist-claude-tracked/<plugin>` on `main` is still refused (`main` contains `.py` files etc.). Therefore `just publish-claude-branch` (run from `main`) uses `git subtree split` to push each `.dist-claude-tracked/<plugin>/` to its own branch `claude/<plugin>` (one plugin per branch, plugin at the branch root, nothing else). Submit that branch (e.g. `claude/formation-langchain`) to the Claude directory.
 
 - Never edit `.dist-claude-tracked/` by hand; edit `plugins/` and re-run the command.
-- Re-run it and commit the result before each Claude directory submission (typically after `just bump-version`), otherwise the directory will publish a stale version.
+- Never commit on `claude/*` branches: they are generated, read-only outputs (protect them on GitHub). The split is deterministic, so each publication is a fast-forward push.
+- Before each Claude directory submission (typically after `just bump-version`): `just update-claude-tracked`, commit, then `just publish-claude-branch`, otherwise the directory will publish a stale version. The recipe refuses to run if `.dist-claude-tracked/` has uncommitted changes.
 - `.claude-plugin/marketplace.json` still points to `plugins/`: Claude Code users installing from the marketplace get the full plugin, helper scripts included.
 
 ## OpenAI
@@ -113,6 +116,8 @@ Internal skills must not be copied into archives or plugin skill folders.
 `just` commands may call Python scripts in the `scripts/` directory.
 
 Prefer orchestration in `just` (for example, running a loop across all plugins) and core Python functions for transformations (such as editing JSON).
+
+Keep the `justfile` lean: a recipe is one or two command lines. Any logic beyond that (checks, conditions, multi-step git operations, inline bash scripts) belongs in a separate script under `scripts/` that the recipe calls.
 
 Doc: https://github.com/casey/just
 
