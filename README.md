@@ -45,7 +45,7 @@ Puis installez le plugin avec `claude plugin install formation-langchain@lbke-fo
 Les plugins `plugins/formation-langchain/` et `plugins/formation-ia-agentique/` contiennent chacun leurs manifestes Agent Plugins ainsi que leurs skills. Une marketplace locale est définie `.agents/plugins/marketplace.json`.
 
 
-Ce plugin fournit des skills uniquement : il n'embarque pas de serveur MCP ni de connecteur. La marketplace locale permet de le tester ou de le distribuer dans un dépôt ; elle ne publie pas le plugin dans le répertoire public de ChatGPT.
+Chaque plugin fournit des skills et déclare un serveur MCP distant hébergé par LBKE (voir la section « Données »). La marketplace locale permet de le tester ou de le distribuer dans un dépôt ; elle ne publie pas le plugin dans le répertoire public de ChatGPT.
 
 Les deux marketplaces référencent le plugin sous `plugins/`, ce qui permet d'en ajouter d'autres sans modifier leur structure.
 
@@ -75,7 +75,16 @@ Installer des skills depuis un dépôt GitHub n'est pas toujours recommandé : v
 
 ## Données
 
-Le plugin ne contient aucun connecteur, n'envoie aucune donnée à un service externe et ne stocke pas de données. Les messages que vous adressez à Claude sont traités par Claude selon les conditions et paramètres de confidentialité applicables à votre compte.
+Les skills fonctionnent sans connecteur : leur contenu est lu localement par votre assistant. En revanche, chaque plugin déclare un **serveur MCP distant hébergé par LBKE** (fichier `mcp.json`, ou `.mcp.json` pour Claude), qui reçoit des données lorsque l'assistant appelle l'un de ses outils :
+
+| Plugin | Serveur MCP | Hébergement |
+| --- | --- | --- |
+| `formation-langchain` | `https://agent-plugins-formation-langchain-mcp.lbke.fr/mcp` | Vercel |
+| `formation-ia-agentique` | `https://agent-plugins-mcp-server.lbke.fr/mcp` | Vercel |
+
+Données envoyées : uniquement les paramètres des appels d'outils, choisis par l'assistant à partir de la conversation. Pour le serveur `formation-langchain`, il s'agit de codes prédéfinis (identifiants des critères de compétences validés, profil de l'apprenant parmi une liste fermée), sans texte libre. Les serveurs fonctionnent sans état et n'enregistrent pas ces données dans une base ; l'hébergeur peut conserver des journaux techniques des requêtes (adresse IP, date, URL). Aucune authentification n'est requise et aucune donnée de compte n'est collectée. Voir aussi la [politique de confidentialité](https://skills.lbke.fr/confidentialite).
+
+Les messages que vous adressez à votre assistant (Claude, ChatGPT…) sont traités par celui-ci selon les conditions et paramètres de confidentialité applicables à votre compte.
 
 ## Commandes
 

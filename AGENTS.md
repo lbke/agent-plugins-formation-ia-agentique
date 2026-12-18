@@ -60,6 +60,10 @@ The same script (`just sync-claude`) derives `.mcp.json` (read by Claude Code) f
 
 Claude field names use `Url` (`supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`, `documentationUrl`) while the OpenAI interface uses `URL` (`supportURL`, `privacyPolicyURL`...), and Claude's `icon` comes from OpenAI's `logo`: the sync copies that image to `.claude-plugin/icon.png` (or `icon.jpg`) and sets `icon` to that path, as the directory requires the icon there. Warnings `UNKNOWN_KEY` / `UNKNOWN_KEY_CROSS_TOOL` on these listing fields (including `icon`) need no action. The Claude directory review warns that Claude Code ignores these URL fields at load time: this is expected ("No action needed"), they are listing fields read by the directory, so keep them.
 
+### Claude directory: listing must disclose data sent
+
+The directory compares the listing (README "Données" sections, submission form, privacy policy) with what the plugin sends. Both plugins ship a remote MCP server (`mcp.json`), so never write that the plugin has no connector or sends no data: the submission bounces with "Listing says local-only, the plugin sends data" (`DP_TAG_BOUNCE`). Keep the "Données" sections of the root `README.md` and of each `plugins/<plugin>/README.md` (the one the directory reads on `claude/<plugin>`) in sync with `mcp.json`.
+
 ### Claude directory: restricted file types
 
 The Claude plugin directory refuses files outside an allowed list from organizations that are not "Verified" (error `LOCAL_CODE_FILE_TYPE`). Only Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO images are accepted: no `.py` scripts, no `.svg` (unless a strictly drawing-only SVG under 256 KiB), no package manager or build files, no `CLAUDE.md`/`AGENTS.md`. It also warns that a root `plugin.json` (Agent Plugins format) is ignored, since Claude only reads `.claude-plugin/plugin.json`.
